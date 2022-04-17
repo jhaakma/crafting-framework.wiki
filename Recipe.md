@@ -1,15 +1,29 @@
-## Input Parameters
+## Recipe Parameters
 
-| key | type | description |
+| Key | Type | Description |
 | :--| :--- | :---------- |
-| id | string | This is the unique identifier used internally by Crafting Framework to identify this `recipe`. |
-| description | string | The description of the recipe. Used in various UIs. |
+| id | string | **Required** This is the unique identifier used internally by Crafting Framework to identify this recipe. |
 | materials | table | **Required.** A table with the materials required by this recipe. |
-| timeTaken | string | The time taken to craft the associated object. Currently, doesn't serve a purpose within Crafting Framework, but it can be used to implement custom mechanics. |
+| name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object |
+| description | string | The description of the recipe. Used in various UIs. |
+| category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
+| resultAmount | number | The amount of the item to be crafted |
 | customRequirements | table| A table with the custom requirements that need to be met in order to craft the associated item. |
 | skillRequirements | table| A table with the skill requirements needed to craft the associated item. |
 | toolRequirements | table| A table with the tool requirements needed to craft the associated item. |
-| category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | mesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
 | alternatePreviewPosition | boolean | If set to true, the object will be rotated 90 degrees in the crafting menu preview window. Use this for flat objects. |
+| placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world |
+| uncarryable | boolean | Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator |
+| additionalMenuOptions | table | A list of additional menu options that will be displayed in the crafting menu |
+| soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted |
+| soundPath | string | Provide a custom sound path that will be played when an object is crafted |
+| soundType | string | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw" and "metal" |
+| materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM |
+| maxSteepness | number | The max angle a crafted object will be oriented to while repositioning |
+| recoverEquipmentMaterials | boolean | When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials |
+| timeTaken | string | The time taken to craft the associated object. Currently, doesn't serve a purpose within Crafting Framework, but it can be used to implement custom mechanics. |
+| destroyCallback | function | Custom function called after a crafted object has been destroyed |
+| placeCallback | function | Custom function called after a crafted object has been placed |
+| craftCallback | function | Custom function called after a crafted object has been crafted |
