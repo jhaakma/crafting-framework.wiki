@@ -1,12 +1,14 @@
+The recipe object holds information about what object a recipe will craft, what materials are required, and how it will be displayed in the menu. While there are a large number of options here, a simple recipe may simply consist of an id, description and list of materials. 
+
 ## Input Parameters
 
 | Key | Type | Description |
 | :--| :--- | :---------- |
-| id | string | **Required** This is the unique identifier used internally by Crafting Framework to identify this recipe. |
+| id | string | **Required** The id of the object crafted by this recipe. |
 | materials | table | **Required.** A table with the materials required by this recipe. |
-| name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
 | description | string | The description of the recipe. Used in various UIs. |
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
+| name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | resultAmount | number | The amount of the item to be crafted. |
 | customRequirements | table| A table with the custom requirements that need to be met in order to craft the associated item. |
@@ -23,7 +25,18 @@
 | materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
 | maxSteepness | number | The max angle a crafted object will be oriented to while repositioning. |
 | recoverEquipmentMaterials | boolean | When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
-| timeTaken | string | The time taken to craft the associated object. Currently, doesn't serve a purpose within Crafting Framework, but it can be used to implement custom mechanics. |
 | destroyCallback | function | Custom function called after a crafted object has been destroyed. |
 | placeCallback | function | Custom function called after a crafted object has been placed. |
 | craftCallback | function | Custom function called after a crafted object has been crafted. |
+
+## Simple Example
+
+```lua
+local toyCarRecipe = Recipe:new{
+  id = "misc_toy_car",
+  description = "A toy car made of a plastic body and four wheels,
+  materials = {
+    { material = "misc_toy_body", count = 1 },
+    { material = "misc_toy_wheels", count = 4 },
+  }
+```
