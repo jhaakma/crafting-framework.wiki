@@ -22,7 +22,7 @@ The recipe object holds information about what object a recipe will craft, what 
 | additionalMenuOptions | table | A list of additional menu options that will be displayed in the crafting menu. |
 | soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
 | soundPath | string | Provide a custom sound path that will be played when an object is crafted. |
-| soundType | string | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw" and "metal". |
+| soundType | string | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
 | materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
 | maxSteepness | number | The max angle a crafted object will be oriented to while repositioning. |
 | recoverEquipmentMaterials | boolean | When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
