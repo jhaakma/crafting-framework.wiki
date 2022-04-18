@@ -15,7 +15,8 @@ The recipe object holds information about what object a recipe will craft, what 
 | skillRequirements | table| A table with the skill requirements needed to craft the associated item. |
 | toolRequirements | table| A table with the tool requirements needed to craft the associated item. |
 | mesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
-| alternatePreviewPosition | boolean | If set to true, the object will be rotated 90 degrees in the crafting menu preview window. Use this for flat objects. |
+| rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
+| previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
 | placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world. |
 | uncarryable | boolean | Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
 | additionalMenuOptions | table | A list of additional menu options that will be displayed in the crafting menu. |
