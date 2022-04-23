@@ -3,4 +3,8 @@ The Crafting Framework's Material system is designed to maximise mod compatibili
 If your recipes require specific, unique items to craft with, you can simply provide the object id in the `material` field in the [Material Requirements](Recipe#material-requirements) table when creating the recipe. This will register that object as its own Material automaticall. However, if you want to use more generic materials for inter-mod compatibility, such as wood, fabric and metal, you can register them as a Material with the below API.
 
 ## Material
-
+| Field | Type | Description |
+| ----- | ----- | ----------- |
+| id | string |  **Required.**  This will be the unique identifier used internally by Crafting Framework to identify this `material`. By convention it should be all lowercase, with a simple name such as "wood" or "metal", to maximise the odds of different mods registering the same material type. |
+| name | string |  The name of the material. Used in various UIs. |
+| ids | string[]  | **Required.**  This is the list of item ids that are considered as identical material. |
