@@ -4,11 +4,15 @@
 
 The Crafting Framework allows you to easily create a simple crafting system with minimal configs, while providing plenty of customisability for more advanced systems. Creating a crafting system generally requires the following three steps: [registering Materials](Home#step-1-register-your-materials), [creating a list of recipes](Home#step-2-create-your-recipes), and [registering your Menu Activator](Home#step-3-register-a-menu-activator).
 
-### Step 1: Register your Materials
+### Step 1: Register your Materials and Tools
 
-This step is only required if your recipes will use generic materials, where you either have multiple objects that are valid for that material, or you want other mods to be able to add valid ids for that material for cross-mod compatibility. If so, register your Materials before you register your Menu Activator.
+Registering Materials is only required if your recipes will use generic materials, where you either have multiple objects that are valid for that material, or you want other mods to be able to add valid ids for that material for cross-mod compatibility. If so, register your Materials before you register your Menu Activator.
 
 See the [[Material]] section for how to register materials.
+
+Tools are like materials except they are not used up when crafting (although equipped tools can have their condition degraded with each use). You can also require that a tool actually be equipped in order to be valid.
+
+See the [[Tool]] section for how to register tools. 
 
 ### Step 2: Create your Recipes
 
