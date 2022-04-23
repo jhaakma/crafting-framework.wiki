@@ -1,5 +1,7 @@
 Tools are like materials except they are not used up when crafting (although equipped tools can have their condition degraded with each use). You can also require that a tool actually be equipped in order to be valid.
 
+The Tool itself simply defines what objects count as a tool. The specific tool requirements (whether it needs to be equipped etc) is defined on the Recipe's [toolRequirements](Recipe#tool-requirements) field.
+
 ## Tool
 | Field | Type | Description |
 | ----- | ----- | ----------- |
