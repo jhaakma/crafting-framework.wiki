@@ -39,7 +39,7 @@ The recipe object holds information about what object a recipe will craft, what 
 
 ```lua
 --A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft
-local toyCarRecipe = Recipe:new{
+local recipe = {
   id = "misc_toy_car",
   description = "A toy car made of a plastic body and four wheels,
   materials = {
