@@ -19,7 +19,7 @@ The recipe object holds information about what object a recipe will craft, what 
 | rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
 | previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
 | uncarryable | boolean | Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
-| additionalMenuOptions | [AdditionalMenuRequirements](Recipe#additional-menu-requirements) | A list of additional menu options that will be displayed in the crafting menu. |
+| additionalMenuOptions | [AdditionalMenuRequirements](Recipe#additional-menu-options) | A list of additional menu options that will be displayed in the crafting menu. |
 | soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
 | soundPath | string | Provide a custom sound path that will be played when an object is crafted. |
 | soundType | string | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
