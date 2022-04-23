@@ -30,6 +30,11 @@ The recipe object holds information about what object a recipe will craft, what 
 | placeCallback | function | Custom function called after a crafted object has been placed. |
 | craftCallback | function | Custom function called after a crafted object has been crafted. |
 
+
+### Material Requirements
+
+
+
 ## Simple Example
 
 ```lua
