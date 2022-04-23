@@ -8,3 +8,33 @@ If your recipes require specific, unique items to craft with, you can simply pro
 | id | string |  **Required.**  This will be the unique identifier used internally by Crafting Framework to identify this `material`. By convention it should be all lowercase, with a simple name such as "wood" or "metal", to maximise the odds of different mods registering the same material type. |
 | name | string |  The name of the material. Used in various UIs. |
 | ids | string[]  | **Required.**  This is the list of item ids that are considered as identical material. |
+
+## Examples
+```lua
+--Get the Crafting Framework API and check that it exists
+local CraftingFramework = include("CraftingFramework")
+if not CraftingFramework then return end
+
+--Register your materials
+local materials = {
+    {
+        id = "wood",
+        name = "Wood",
+        ids = {
+            "misc_firewood",
+            "misc_oak_wood_01"
+        }
+    },
+    {
+        id = "metal",
+        name = "Metal",
+        ids = {
+            "misc_iron_01",
+            "misc_steel_01",
+            "ingred_scrap_metal_01"
+        }
+    }
+}
+CraftingFramework.Material:registerMaterials(materials)
+```
+
