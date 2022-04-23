@@ -1,3 +1,4 @@
+The MenuActivator determines what your crafting menu will look like, what recipes it will have, and how/when it is opened. The menu can be opened by activating or equipping an item, or through a custom Lua event triggered in your mod.
 
 ## MenuActivator
 | Field | Type | Description |
