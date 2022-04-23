@@ -4,15 +4,15 @@
 | --- | --- | --- |
 | id | `string` | **Required** Usually, this is the in-game id of the object used as this Crafting Station. If your `menuActivator.type == 'event'`, then the `id` needs to be the id of the event on which this Crafting Station's crafting menu will be opened. Typically a custom event triggered by your mod. |
 | name | `string` | The name appears on the Crafting Menu when this Crafting Station is used. If no name is given for activator Crafting Stations, the in-game name of the associated object will be used. |
-| type | `string (MenuActivatorType)` | **Required** The type controls how the Crafting Station can be interacted with. |
+| type | [MenuActivatorType](MenuActivator#menu-activator-type) | **Required** The type controls how the Crafting Station can be interacted with. |
 | recipes | [Recipe](Recipe#recipe)[] | A list of [recipes](Recipe) that will appear (if known) when the menu is activated. |
-| defaultFilter | `string (MenuActivatorFilter)` | *Default*: `"all"`. The filter controls which recipes will appear in the Crafting Menu. |
-| defaultSort | `string (MenuActivatorSort)` | *Default*: `"name"`. This controls how the recipe list in the Crafting Menu is sorted. |
+| defaultFilter | [MenuActivatorFilter](MenuActivator#menu-activator-filter) | *Default*: `"all"`. The filter controls which recipes will appear in the Crafting Menu. |
+| defaultSort | [MenuActivatorSort](MenuActivator#menu-activator-sort) | *Default*: `"name"`. This controls how the recipe list in the Crafting Menu is sorted. |
 | defaultShowCategories | `boolean` | *Default*: `true`. This controls whether by default the recipes will be grouped in categories or not. |
 
 
 ### MenuActivatorType
-| Type | Description |
+| Value | Description |
 | --- | --- |
 | `activate` | These Stations are objects in the game world, and their Crafting Menu is opened when they are activated. |
 | `equip` | These Stations are used by equipping them. Suitable for carriable Crafting Stations. |
@@ -20,7 +20,7 @@
 
 
 ### MenuActivatorFilter
-| Type | Description |
+| Value | Description |
 | --- | --- |
 | `all` | This filter will make all the recipes that can possibly be crafted on this Crafting Station appear in the Crafting Menu. |
 | `canCraft` | This filter will make only the recipes that the player can currently craft appear in the Crafting Menu. |
@@ -29,7 +29,7 @@
 
 
 ### MenuActivatorSort
-| Type | Description |
+| Value | Description |
 | --- | --- |
 | `name` | This will sort the recipe list in the Crafting Menu by name of the craftable item alphabetically. |
 | `skill` | This will sort the recipe list in the Crafting Menu by the average skill level required to craft the recipe (ascending). |
