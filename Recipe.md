@@ -46,5 +46,6 @@ local recipe = {
     { material = "misc_toy_body", count = 1 },
     { material = "misc_wheel", count = 4 },
   },
-  category = "Toys"
+  category = "Toys",
+}
 ```
