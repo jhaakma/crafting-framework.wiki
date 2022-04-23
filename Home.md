@@ -1,3 +1,5 @@
+# The Crafting Framework
+
 ## Creating a Crafting System
 
 The Crafting Framework allows you to easily create a simple crafting system with minimal configs, while providing plenty of customisability for more advanced systems. Creating a crafting system generally requires the following three steps: [registering Materials](Home#step-1-register-your-materials), [creating a list of recipes](Home#step-2-create-your-recipes), and [registering your Menu Activator](Home#step-3-register-a-menu-activator).
