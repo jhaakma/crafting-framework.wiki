@@ -35,7 +35,7 @@ The recipe object holds information about what object a recipe will craft, what 
 
 
 
-## Simple Example
+## Examples
 
 ```lua
 --A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft
