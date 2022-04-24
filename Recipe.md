@@ -1,7 +1,7 @@
 The recipe object holds information about what object a recipe will craft, what materials are required, and how it will be displayed in the menu. While there are a large number of options here, a simple recipe may simply consist of an id, description and list of materials. 
 
 ## Recipe
-### Recipe:new([RecipeData](Recipe#recipeData))
+### Recipe:new([RecipeData](Recipe#recipeData)): Recipe
 Constructs a new Recipe that can be added to an existing MenuActivator.
 #### RecipeData
 | Key | Type | Description |
