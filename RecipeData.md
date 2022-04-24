@@ -64,7 +64,7 @@
 | showRequirements | function | If set, the button will only be visible if this function returns true. |
 | enableRequirements | function | function that, if provided, determines whether the button will be call the callback when clicked, or be disabled + greyed out. |
 | tooltip | [Tooltip](RecipeData#tooltip) | table with header and text that will display as a tooltip when the button is hovered over. |
-| tooltipDisabled | [Tooltip](Recipe#tooltip) | tooltip for when a button has been disabled. |
+| tooltipDisabled | [Tooltip](RecipeData#tooltip) | tooltip for when a button has been disabled. |
 
 ## Tooltip
 | Field | Type | Description |
