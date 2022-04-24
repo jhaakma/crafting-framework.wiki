@@ -2,7 +2,7 @@ The MenuActivator determines what your crafting menu will look like, what recipe
 
 ## MenuActivator
 
-### MenuActivator:new([[MenuActivatorData]]): MenuActivator
+### MenuActivator:new([MenuActivatorData](MenuActivator#MenuActivatorData)): MenuActivator
 
 #### Example
 ```lua
