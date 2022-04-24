@@ -48,8 +48,8 @@ CraftingFramework.Recipe:new{
 #### Material Requirements
 | Field | Type | Description |
 | ----- | ---- | ----------- |
-| material | `string` | **Required.** The id of either a [[Material]] or an object id. Using an object id will automatically register a [[Material]] where the object itself is the only valid item.]. |
-| count | `number` | *Default*: `1`. The required amount of the material. |
+| material | string | **Required.** The id of either a [[Material]] or an object id. Using an object id will automatically register a [[Material]] where the object itself is the only valid item.]. |
+| count | number | *Default*: `1`. The required amount of the material. |
 
 #### Custom Requirements
 | Field | Type | Description |
