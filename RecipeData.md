@@ -2,16 +2,16 @@
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | id | string | **Required** The id of the object crafted by this recipe. |
-| materials | [MaterialRequirements](Recipe#material-requirements) | **Required.** A table with the materials required by this recipe. |
+| materials | [MaterialRequirements](RecipeData#material-requirements) | **Required.** A table with the materials required by this recipe. |
 | description | string | The description of the recipe. Used in various UIs. |
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
 | placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | resultAmount | number | The amount of the item to be crafted. |
-| customRequirements | [CustomRequirements](Recipe#custom-requirements)| A table with the custom requirements that need to be met in order to craft the associated item. |
-| skillRequirements | [SkillRequirements](Recipe#skill-requirements)| A table with the skill requirements needed to craft the associated item. |
-| toolRequirements | [ToolRequirements](Recipe#tool-requirements)| A table with the tool requirements needed to craft the associated item. |
+| customRequirements | [CustomRequirements](RecipeData#custom-requirements)| A table with the custom requirements that need to be met in order to craft the associated item. |
+| skillRequirements | [SkillRequirements](RecipeData#skill-requirements)| A table with the skill requirements needed to craft the associated item. |
+| toolRequirements | [ToolRequirements](RecipeData#tool-requirements)| A table with the tool requirements needed to craft the associated item. |
 | mesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
 | rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
 | previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
@@ -63,7 +63,7 @@
 | callback | function | **Required** The function to call when this button is clicked. |
 | showRequirements | function | If set, the button will only be visible if this function returns true. |
 | enableRequirements | function | function that, if provided, determines whether the button will be call the callback when clicked, or be disabled + greyed out. |
-| tooltip | [Tooltip](Recipe#tooltip) | table with header and text that will display as a tooltip when the button is hovered over. |
+| tooltip | [Tooltip](RecipeData#tooltip) | table with header and text that will display as a tooltip when the button is hovered over. |
 | tooltipDisabled | [Tooltip](Recipe#tooltip) | tooltip for when a button has been disabled. |
 
 ## Tooltip
