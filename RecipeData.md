@@ -63,10 +63,10 @@
 | callback | function | **Required** The function to call when this button is clicked. |
 | showRequirements | function | If set, the button will only be visible if this function returns true. |
 | enableRequirements | function | function that, if provided, determines whether the button will be call the callback when clicked, or be disabled + greyed out. |
-| tooltip | [Tooltip](RecipeData#tooltip) | table with header and text that will display as a tooltip when the button is hovered over. |
-| tooltipDisabled | [Tooltip](RecipeData#tooltip) | tooltip for when a button has been disabled. |
+| tooltip | [TooltipData](RecipeData#tooltipdata) | table with header and text that will display as a tooltip when the button is hovered over. |
+| tooltipDisabled | [TooltipData](RecipeData#tooltipdata) | tooltip for when a button has been disabled. |
 
-## Tooltip
+## TooltipData
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | header | string | The header at the top of the tooltip |
