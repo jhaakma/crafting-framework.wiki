@@ -1,4 +1,3 @@
-# RecipeData
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | id | string | **Required** The id of the object crafted by this recipe. |
