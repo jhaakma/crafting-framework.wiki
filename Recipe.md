@@ -1,7 +1,7 @@
 The recipe object holds information about what object a recipe will craft, what materials are required, and how it will be displayed in the menu. While there are a large number of options here, a simple recipe may simply consist of an id, description and list of materials. 
 
 ## Recipe
-### Recipe:new([[RecipeData]]): Recipe
+### Recipe:new(recipeData: [[RecipeData]]): Recipe
 Constructs a new Recipe that can be added to an existing MenuActivator.
 #### Example
 ```lua
@@ -16,7 +16,7 @@ CraftingFramework.Recipe:new{
 },
 ```
 
-### Recipe.getRecipe(recipeId): [[Recipe]]
+### Recipe.getRecipe(recipeId: string): [[Recipe]]
 Gets a Recipe object from a recipe id. 
 
 #### Example
