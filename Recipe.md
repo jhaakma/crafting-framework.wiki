@@ -1,7 +1,9 @@
 The recipe object holds information about what object a recipe will craft, what materials are required, and how it will be displayed in the menu. While there are a large number of options here, a simple recipe may simply consist of an id, description and list of materials. 
 
 ## Recipe
-
+### Recipe.new([RecipeData](Recipe#recipeData))
+Constructs a new Recipe that can be added to an existing MenuActivator.
+#### RecipeData
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | id | string | **Required** The id of the object crafted by this recipe. |
@@ -30,13 +32,13 @@ The recipe object holds information about what object a recipe will craft, what 
 | placeCallback | function | Custom function called after a crafted object has been placed. |
 | craftCallback | function | Custom function called after a crafted object has been crafted. |
 
-### Material Requirements
+#### Material Requirements
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | material | `string` | **Required.** The id of either a [[Material]] or an object id. Using an object id will automatically register a [[Material]] where the object itself is the only valid item.]. |
 | count | `number` | *Default*: `1`. The required amount of the material. |
 
-### Custom Requirements
+#### Custom Requirements
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | getLabel | function | **Required.** This method should return the text that needs to be displayed for this `customRequirement` in the Crafting Menu. |
@@ -44,14 +46,14 @@ The recipe object holds information about what object a recipe will craft, what 
 | check | function | **Required.** This method will be called on this `customRequirement` object when performing checks whether an item can be crafted. The function should return `false` if the conditions aren't met, and also a reason (string), why the item can't be crafted. |
 | showInMenu | boolean | *Default*: `true`. This property controls if this `customRequirement` will be shown in the Crafting Menu. |
 
-### Skill Requirements
+#### Skill Requirements
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | skill | string | **Required.** The name of the skill of this `skillRequirement`. If vanilla skill, it needs to be a camelCased name of the skill. Supports skills added with the Skills Module. |
 | requirement | number | **Required.** The needed skill value to pass this `skillRequirement`'s skill check. |
 | maxProgress | number | *Default*: `30`. The maximal amount of experience the player can get, when crafting an item that has this `skillRequirement`. |
 
-### Tool Requirements
+#### Tool Requirements
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | tool | string | **Required.** The id of the required tool. This is the id used as the tool's unique identifer within Crafting Framework. It shouldn't be confused with item ids defined in the Construction Set. |
@@ -59,7 +61,7 @@ The recipe object holds information about what object a recipe will craft, what 
 | count | number | How many instances of the tool need to be in the player's inventory. |
 | conditionPerUse | number | Tool's condition will be reduced by this value per use. |
 
-### Additional Menu Options
+#### Additional Menu Options
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | text | string | **Required** The label on the button. |
@@ -69,11 +71,14 @@ The recipe object holds information about what object a recipe will craft, what 
 | tooltip | [Tooltip](Recipe#tooltip) | table with header and text that will display as a tooltip when the button is hovered over. |
 | tooltipDisabled | [Tooltip](Recipe#tooltip) | tooltip for when a button has been disabled. |
 
-### Tooltip
+#### Tooltip
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | header | string | The header at the top of the tooltip |
 | text | string | The text in the body of the tooltip |
+
+### Recipe.learn()
+
 
 ## Examples
 
@@ -106,5 +111,9 @@ CraftingFramework.MenuActivator:new{
     id = "activator_id",
     type = "activate",
     recipes = recipes
+
+--Getting an existing recipe and learning it (when `knownByDefault` is false)
+local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
+recipe:learn()
 }
 ```
