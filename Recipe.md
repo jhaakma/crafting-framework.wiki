@@ -1,7 +1,7 @@
 The recipe object holds information about what object a recipe will craft, what materials are required, and how it will be displayed in the menu. While there are a large number of options here, a simple recipe may simply consist of an id, description and list of materials. 
 
 ## Recipe
-### Recipe.new([RecipeData](Recipe#recipeData))
+### Recipe:new([RecipeData](Recipe#recipeData))
 Constructs a new Recipe that can be added to an existing MenuActivator.
 #### RecipeData
 | Key | Type | Description |
@@ -77,10 +77,38 @@ Constructs a new Recipe that can be added to an existing MenuActivator.
 | header | string | The header at the top of the tooltip |
 | text | string | The text in the body of the tooltip |
 
-### Recipe.learn()
+### Recipe.getRecipe(recipeId): [[Recipe]]
+Gets a Recipe object from a recipe id. 
 
+#### Example
+```lua
+local recipeId = "misc_crafted_item_01"
+local recipe = CraftingFramework.Recipe.getRecipe(recipeId)
+```
 
-## Examples
+### Recipe:learn()
+Adds a recipe to the `knownRecipes` list for the player, allowing it to appear in crafting menus.
+
+*Note: Recipes are known by default unless the `knownByDefault` flag is set to false in the [RecipeData](Recipe#recipeData) when creating a recipe. 
+
+#### Example
+```lua
+local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
+recipe:learn()
+```
+
+### Recipe:unlearn()
+Removes a recipe from the `knownRecipes` list for the player, so it will no longer show up in crafting menus.
+
+*Note: Recipes are known by default unless the `knownByDefault` flag is set to false in the [RecipeData](Recipe#recipeData) when creating a recipe. 
+
+#### Example
+```lua
+local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
+recipe:unlearn()
+```
+
+## Recipe Examples
 
 ```lua
 local CraftingFramework = include("CraftingFramework")
