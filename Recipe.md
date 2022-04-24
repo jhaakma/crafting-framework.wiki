@@ -3,6 +3,19 @@ The recipe object holds information about what object a recipe will craft, what 
 ## Recipe
 ### Recipe:new([RecipeData](Recipe#recipeData)): Recipe
 Constructs a new Recipe that can be added to an existing MenuActivator.
+#### Example
+```lua
+CraftingFramework.Recipe:new{
+    id = "misc_toy_car",
+    description = "A toy car made of a plastic body and four wheels,
+    materials = {
+        { material = "wood", count = 1 },
+        { material = "misc_wheel_01", count = 4 },
+    },
+    category = "Toys",
+},
+```
+
 #### RecipeData
 | Key | Type | Description |
 | :--| :--- | :---------- |
