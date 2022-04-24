@@ -1,6 +1,28 @@
 The MenuActivator determines what your crafting menu will look like, what recipes it will have, and how/when it is opened. The menu can be opened by activating or equipping an item, or through a custom Lua event triggered in your mod.
 
 ## MenuActivator
+
+### MenuActivator:new([[MenuActivatorData]]): MenuActivator
+
+#### Example
+```lua
+    CraftingFramework.MenuActivator:new{
+        id = "MyMod:CustomActivatorEvent",
+        type = "event",
+        name = "Crafting Menu",
+        recipes = {
+            {
+                id = "misc_crafted_item_01",
+                description = "A misc item crafted from my_activator_01",
+                materials = {
+                    { material = "wood", count = 1 }
+                }
+            }
+        },
+    }, 
+```
+
+#### MenuActivatorData
 | Field | Type | Description |
 | --- | --- | --- |
 | id | `string` | **Required** Usually, this is the in-game id of the object used as this Crafting Station. If your `menuActivator.type == 'event'`, then the `id` needs to be the id of the event on which this Crafting Station's crafting menu will be opened. Typically a custom event triggered by your mod. |
