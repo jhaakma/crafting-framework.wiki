@@ -34,7 +34,7 @@ The MenuActivator determines what your crafting menu will look like, what recipe
 | defaultShowCategories | `boolean` | *Default*: `true`. This controls whether by default the recipes will be grouped in categories or not. |
 
 
-### MenuActivatorType
+#### MenuActivatorType
 | Value | Description |
 | --- | --- |
 | `activate` | These Stations are objects in the game world, and their Crafting Menu is opened when they are activated. |
@@ -42,7 +42,7 @@ The MenuActivator determines what your crafting menu will look like, what recipe
 | `event` | These Stations are used when a certain event is triggered. Typically used with custom events triggered by your mod. |
 
 
-### MenuActivatorFilter
+#### MenuActivatorFilter
 | Value | Description |
 | --- | --- |
 | `all` | This filter will make all the recipes that can possibly be crafted on this Crafting Station appear in the Crafting Menu. |
@@ -51,14 +51,39 @@ The MenuActivator determines what your crafting menu will look like, what recipe
 | `skill` | This filter will make only the recipes that the player's skills allow crafting appear in the Crafting Menu. |
 
 
-### MenuActivatorSort
+#### MenuActivatorSort
 | Value | Description |
 | --- | --- |
 | `name` | This will sort the recipe list in the Crafting Menu by name of the craftable item alphabetically. |
 | `skill` | This will sort the recipe list in the Crafting Menu by the average skill level required to craft the recipe (ascending). |
 | `canCraft` | This will sort the recipe list in the Crafting Menu by putting the recipes the player can craft at the top. |
 
-## Examples
+### MenuActivator:registerRecipes([RecipeData](Recipe#recipedata)[])
+Register a list of RecipeData and adds them to this menuActivator
+
+#### Example
+```lua
+local menuActivator = CraftingFramework.MenuActivator:new(menuActivatorData)
+local recipes ={
+    {
+        id = "misc_crafted_item_01",
+        description = "A misc item crafted from my_activator_01",
+        materials = {
+            { material = "wood", count = 1 }
+        }
+    },
+    {
+        id = "misc_crafted_item_02",
+        description = "A misc item crafted from my_activator_01",
+        materials = {
+            { material = "wood", count = 1 }
+        }
+    },
+}
+menuActivator:registerRecipes(recipes)
+```
+
+## More Examples
 
 ```lua
     local CraftingFramework = include("CraftingFramework")
