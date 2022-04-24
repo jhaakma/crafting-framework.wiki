@@ -3,7 +3,7 @@ Tools are like materials except they are not used up when crafting (although equ
 The Tool itself simply defines what objects count as a tool. The specific tool requirements (whether it needs to be equipped etc) is defined on the Recipe's [toolRequirements](Recipe#tool-requirements) field.
 
 ## Tool:new(data: [[ToolData]]): [[Tool]]
-Creates a new Tool.
+Creates and registers a new Tool.
 
 ## Tool.getTool(id: string): [[Tool]]
 Gets a Tool from an id.
