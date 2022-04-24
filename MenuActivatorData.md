@@ -3,7 +3,7 @@
 | id | `string` | **Required** Usually, this is the in-game id of the object used as this Crafting Station. If your `menuActivator.type == 'event'`, then the `id` needs to be the id of the event on which this Crafting Station's crafting menu will be opened. Typically a custom event triggered by your mod. |
 | name | `string` | The name appears on the Crafting Menu when this Crafting Station is used. If no name is given for activator Crafting Stations, the in-game name of the associated object will be used. |
 | type | [MenuActivatorType](MenuActivatorData#menuactivatortype) | **Required** The type controls how the Crafting Station can be interacted with. |
-| recipes | [RecipeData](RecipeData)[] | A list of [recipes](Recipe) that will appear (if known) when the menu is activated. |
+| recipes | [[RecipeData]][] | A list of [[RecipeData]] for [recipes](Recipe) that will appear (if known) when the menu is activated. |
 | defaultFilter | [MenuActivatorFilter](MenuActivatorData#menuactivatorfilter) | *Default*: `"all"`. The filter controls which recipes will appear in the Crafting Menu. |
 | defaultSort | [MenuActivatorSort](MenuActivatorData#menuactivatorsort) | *Default*: `"name"`. This controls how the recipe list in the Crafting Menu is sorted. |
 | defaultShowCategories | `boolean` | *Default*: `true`. This controls whether by default the recipes will be grouped in categories or not. |
