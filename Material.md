@@ -2,11 +2,11 @@ The Crafting Framework's Material system is designed to maximise mod compatibili
 
 If your recipes require specific, unique items to craft with, you can simply provide the object id in the `material` field in the [Material Requirements](Recipe#material-requirements) table when creating the recipe. This will register that object as its own Material automaticall. However, if you want to use more generic materials for inter-mod compatibility, such as wood, fabric and metal, you can register them as a Material with the below API.
 
-## Material.getMaterial(id: string): [[Material]]
-Returns a Material object from a material id. If the material of provided `id` hasn't been registered before, but `id` is a valid item id (e.g. defined in the Construction Set), a new material will be created.
-
 ## Material:new(data: [[MaterialData]]): [[Material]]
 This method creates a new material.
+
+## Material.getMaterial(id: string): [[Material]]
+Returns a Material object from a material id. If the material of provided `id` hasn't been registered before, but `id` is a valid item id (e.g. defined in the Construction Set), a new material will be created.
 
 ## Material:registerMaterials(materials: [[MaterialData]][])
 This method registers a list of materials
