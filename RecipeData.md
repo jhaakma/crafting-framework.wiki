@@ -1,6 +1,7 @@
 | Key | Type | Description |
 | :--| :--- | :---------- |
-| id | string | **Required** The id of the object crafted by this recipe. |
+| craftableId | **Required** The id of the object crafted by this recipe. |
+| id | string | A unique identifier for this recipe, so it can be retrieved later. |
 | materials | [MaterialRequirements](RecipeData#material-requirements) | **Required.** A table with the materials required by this recipe. |
 | description | string | The description of the recipe. Used in various UIs. |
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
