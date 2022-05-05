@@ -6,7 +6,8 @@ Constructs a new Recipe that can be added to an existing MenuActivator.
 #### Example
 ```lua
 CraftingFramework.Recipe:new{
-    id = "misc_toy_car",
+    id = "recipe_toy_car_01",
+    craftableId = "misc_toy_car",
     description = "A toy car made of a plastic body and four wheels,
     materials = {
         { material = "wood", count = 1 },
@@ -56,7 +57,8 @@ if not CraftingFramework then return end
 --A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft
 local recipes = {
     {
-        id = "misc_toy_car",
+        id = "recipe_toy_car_01",
+        craftableId = "misc_toy_car",
         description = "A toy car made of a plastic body and four wheels,
         materials = {
             { material = "wood", count = 1 },
@@ -65,7 +67,8 @@ local recipes = {
         category = "Toys",
     },
     {
-        id = "portable_chair_misc",
+        id = "recipe_portable_chair_01",
+        craftableId = "portable_chair_misc",
         placedObject = "portable_chair_activator",
         materials = {
             { material = "wood", count = 6 }
