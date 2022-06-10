@@ -7,7 +7,6 @@
 | defaultFilter | [MenuActivatorFilter](MenuActivatorData#menuactivatorfilter) | *Default*: `"all"`. The filter controls which recipes will appear in the Crafting Menu. |
 | defaultSort | [MenuActivatorSort](MenuActivatorData#menuactivatorsort) | *Default*: `"name"`. This controls how the recipe list in the Crafting Menu is sorted. |
 | defaultShowCategories | `boolean` | *Default*: `true`. This controls whether by default the recipes will be grouped in categories or not. |
-| defaultShowCategories | `boolean` | *Default*: `true`. This controls whether by default the recipes will be grouped in categories or not. |
 | blockEvent | `boolean` | *Default*: `true`. This controls whether the event callback will be blocked or not (the event being "activate" or "equip" for those MenuActivator types, or the custom event for the "event" MenuActivator type). |
 | closeCallback | `function` | *Default*: `nil`. This callback is called when the menu is closed. |
 | collapseByDefault | `boolean` | *Default*: `false`. This controls whether the categories will be collapsed by default or not. |
