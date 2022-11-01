@@ -2,21 +2,21 @@
 | :--| :--- | :---------- |
 | id | string | A unique identifier for this recipe, so it can be retrieved later. |
 | craftableId | string  | **Required** The id of the object crafted by this recipe. |
-| materials | [MaterialRequirements](RecipeData#material-requirements) | **Required.** A table with the materials required by this recipe. |
+| materials | list<[MaterialRequirements](RecipeData#material-requirements)> | **Required.** A list of materials required by this recipe. |
 | description | string | The description of the recipe. Used in various UIs. |
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
 | placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | resultAmount | number | The amount of the item to be crafted. |
-| customRequirements | [CustomRequirements](RecipeData#custom-requirements)| A table with the custom requirements that need to be met in order to craft the associated item. |
-| skillRequirements | [SkillRequirements](RecipeData#skill-requirements)| A table with the skill requirements needed to craft the associated item. |
-| toolRequirements | [ToolRequirements](RecipeData#tool-requirements)| A table with the tool requirements needed to craft the associated item. |
+| customRequirements | list<[CustomRequirements](RecipeData#custom-requirements)> | A list of custom requirements that need to be met in order to craft the associated item. |
+| skillRequirements | list<[SkillRequirements](RecipeData#skill-requirements)> | A list of skill requirements needed to craft the associated item. |
+| toolRequirements | list<[ToolRequirements](RecipeData#tool-requirements)> | A list of tool requirements needed to craft the associated item. |
 | mesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
 | rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
 | previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
 | uncarryable | boolean | Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
-| additionalMenuOptions | [AdditionalMenuOptions](RecipeData#additional-menu-options) | A list of additional menu options that will be displayed in the crafting menu. |
+| additionalMenuOptions | list<[AdditionalMenuOptions](RecipeData#additional-menu-options)> | A list of additional menu options that will be displayed in the crafting menu. |
 | soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
 | soundPath | string | Provide a custom sound path that will be played when an object is crafted. |
 | soundType | string | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
