@@ -36,7 +36,7 @@
 ## Custom Requirements
 | Field | Type | Description |
 | ----- | ---- | ----------- |
-| getLabel | function | **Required.** This method should return the text that needs to be displayed for this `customRequirement` in the Crafting Menu. |
+| getLabel | function | This method should return the text that needs to be displayed for this `customRequirement` in the Crafting Menu. Required if showInMenu is not set to false. |
 | description | string | The description for the requirement. |
 | check | function | **Required.** This method will be called on this `customRequirement` object when performing checks whether an item can be crafted. The function should return `false` if the conditions aren't met, and also a reason (string), why the item can't be crafted. |
 | showInMenu | boolean | *Default*: `true`. This property controls if this `customRequirement` will be shown in the Crafting Menu. |
