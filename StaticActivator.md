@@ -4,7 +4,7 @@ You can register a static object as an activator, with custom tooltip and callba
 
 ### StaticActivator.register
 
-Register an object as a static activator. This will give it a tooltip with the provided name, and when you activate the static, the `onActivate` function will be called. 
+Register an object as a static activator. This will give it a tooltip with the provided name, and when you activate the static, the `onActivate` function will be called. This will also register the object as an [[Indicator]].
 
 ```lua
 CraftingFramework.StaticActivator.register{
