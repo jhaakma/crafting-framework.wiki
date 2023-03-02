@@ -23,9 +23,11 @@
 | materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
 | maxSteepness | number | The max angle a crafted object will be oriented to while repositioning. |
 | recoverEquipmentMaterials | boolean | When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
-| destroyCallback | function | Custom function called after a crafted object has been destroyed. |
-| placeCallback | function | Custom function called after a crafted object has been placed. |
-| craftCallback | function | Custom function called after a crafted object has been crafted. |
+| destroyCallback | function(self, { reference }) | Called when the object is destroyed |
+| placeCallback | function(self, { reference }) | Called when the object is placed |
+| positionCallback | function(self, { reference }) | Called when the object is positioned |
+| craftCallback | function(self, { reference, item, materialsUsed }) | Called when the object is crafted |
+| quickActivateCallback | function(self, { reference }) | Called when the object is shift-activated |
 
 ## Material Requirements
 | Field | Type | Description |
