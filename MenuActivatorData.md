@@ -12,7 +12,6 @@
 | collapseByDefault | `boolean` | *Default*: `false`. This controls whether the categories will be collapsed by default or not. |
 | craftButtonText | `string` | *Default*: `"Craft"`. This controls the text of the craft button. |
 | recipeHeaderText | `string` | *Default*: `"Recipes"`. This controls the text of the header of the recipe list. |
-| recipeHeaderText | string | *Default*: `"Recipes"`. This controls the text of the header of the recipe list. |
 | skillsHeaderText | string | *Default*: `"Skills"`. This controls the text of the header of the skills list. |
 | customRequirementsHeaderText | string | *Default*: `"Requirements"`. This controls the text of the header of the custom requirements list. |
 | toolsHeaderText | string | *Default*: `"Tools"`. This controls the text of the header of the tools list. |
