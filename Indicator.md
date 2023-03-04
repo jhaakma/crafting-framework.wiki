@@ -10,5 +10,8 @@ Register an object with an Indicator. This will give it a tooltip with the provi
 CraftingFramework.Indicator.register{
     objectId = "my_object_01",
     name = "My Object",
+    additionalUI = function(indicator, parentElement)
+       parentElement:createLabel{ text = "Text that displays below the header in the tooltip" }
+    end
 }
 ```
