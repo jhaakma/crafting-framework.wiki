@@ -28,6 +28,7 @@
 | positionCallback | function(self, { reference }) | Called when the object is positioned |
 | craftCallback | function(self, { reference, item, materialsUsed }) | Called when the object is crafted |
 | quickActivateCallback | function(self, { reference }) | Called when the object is shift-activated |
+| additionalUI | function(indicator, parentElement) | A function that adds additional UI elements to the tooltip |
 
 ## Material Requirements
 | Field | Type | Description |
