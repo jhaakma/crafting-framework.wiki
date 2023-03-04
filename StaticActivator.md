@@ -12,6 +12,9 @@ CraftingFramework.StaticActivator.register{
     name = "My Object",
     onActivate = function(reference)
         tes3.messageBox("activated my object!")
+    end,
+    additionalUI = function(indicator, parentElement)
+       parentElement:createLabel{ text = "Text that displays below the header in the tooltip" }
     end
 }
 ```
