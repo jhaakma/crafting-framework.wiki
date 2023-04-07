@@ -28,7 +28,7 @@
 | positionCallback | function(self, { reference }) | Called when the object is positioned |
 | craftCallback | function(self, { reference, item, materialsUsed }) | Called when the object is crafted |
 | quickActivateCallback | function(self, { reference }) | Called when the object is shift-activated |
-| successMessageCallback | function(self, {reference, item, materials used, resultAmount }) | A function that returns a string to be displayed when the craftable is crafted. If not set, the default message will be used. |
+| successMessageCallback | function(self, {reference, item, materialsUsed, resultAmount }) | A function that returns a string to be displayed when the craftable is crafted. If not set, the default message will be used. |
 | additionalUI | function(indicator, parentElement) | A function that adds additional UI elements to the tooltip |
 | craftedOnly| boolean | **Default: true** If set to false, the menu and tooltips set up in this recipe will apply to all instances of this object, even if they weren't crafted. |
 
