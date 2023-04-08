@@ -15,12 +15,12 @@
 | scale | number | *Default*: `1.0` The scale the placed reference will be set to. Only works when registered with a placedObject or a containerConfig. |
 | materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
 | maxSteepness | number | The max angle in degrees a crafted object will be oriented to while repositioning. If not set, this value is calculated according to the type of object and how top-heavy the mesh is. |
-| previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
+| previewScale | number | *Default* `1`. Determines the scale of the preview mesh. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
-| rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
+| rotationAxis | boolean | *Default* `z`. Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
 | uncarryable | boolean | *Default*: `false`. Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
 | recoverEquipmentMaterials | boolean | *Default*: `false`. When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
-| craftedOnly| boolean | **Default: true** If set to false, the menu and tooltips set up in this recipe will apply to all instances of this object, even if they weren't crafted. |
+| craftedOnly| boolean | *Default:* `true`. If set to false, the menu and tooltips set up in this recipe will apply to all instances of this object, even if they weren't crafted. |
 | containerConfig | [ContainerConfig](RecipeData#container-config) | If provided, crafted item will be registered as a [[CarryableContainer]] with the given configs. Incompatible with the `placedObject` field. |
 | customRequirements | list<[CustomRequirements](RecipeData#custom-requirements)> | A list of custom requirements that need to be met in order to craft the associated item. |
 | skillRequirements | list<[SkillRequirements](RecipeData#skill-requirements)> | A list of skill requirements needed to craft the associated item. |
