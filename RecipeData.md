@@ -7,7 +7,7 @@
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
 | placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world. |
-| containerConfig | [ContainerConfig](RecipeData#container-config) | If the object being placed is a container, use this field to configure the container. |
+| containerConfig | [ContainerConfig](RecipeData#container-config) | If provided, crafted item will be registered as a [[CarryableContainer]] with the given configs. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | resultAmount | number | The amount of the item to be crafted. |
 | customRequirements | list<[CustomRequirements](RecipeData#custom-requirements)> | A list of custom requirements that need to be met in order to craft the associated item. |
