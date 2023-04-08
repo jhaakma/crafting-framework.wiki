@@ -10,6 +10,7 @@
 | containerConfig | [ContainerConfig](RecipeData#container-config) | If provided, crafted item will be registered as a [[CarryableContainer]] with the given configs. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | resultAmount | number | The amount of the item to be crafted. |
+| scale | number | *Default: 1.0* The scale the placed reference will be set to. Only works when registered with a placedObject or a containerConfig. |
 | customRequirements | list<[CustomRequirements](RecipeData#custom-requirements)> | A list of custom requirements that need to be met in order to craft the associated item. |
 | skillRequirements | list<[SkillRequirements](RecipeData#skill-requirements)> | A list of skill requirements needed to craft the associated item. |
 | toolRequirements | list<[ToolRequirements](RecipeData#tool-requirements)> | A list of tool requirements needed to craft the associated item. |
