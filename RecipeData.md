@@ -1,6 +1,6 @@
 | Key | Type | Description |
 | :--| :--- | :---------- |
-| id | string | A unique identifier for this recipe, so it can be retrieved later. |
+| id | string | **Required** A unique identifier for this recipe, so it can be retrieved later. |
 | craftableId | string  | **Required** The id of the object crafted by this recipe. |
 | materials | list<[MaterialRequirements](RecipeData#material-requirements)> | **Required.** A list of materials required by this recipe. |
 | description | string | The description of the recipe. Used in various UIs. |
