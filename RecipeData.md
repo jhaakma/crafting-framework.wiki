@@ -6,25 +6,26 @@
 | description | string | The description of the recipe. Used in various UIs. |
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | name | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
-| placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world. |
-| containerConfig | [ContainerConfig](RecipeData#container-config) | If provided, crafted item will be registered as a [[CarryableContainer]] with the given configs. |
+| placedObject | string | If the object being placed is different from the object that is picked up by the player, use `craftableId` for the held object id and `placedObject` for the id of the object that is placed in the world. If no object exists with the `placedObject` id, then a static object will be created using the name and mesh of the `craftableId` object. This allows a carryable item to have collision when placed. Incompatible with the `containerConfig` field. |
+| previewMesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
+| soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
+| soundPath | string | Provide a custom sound path that will be played when an object is crafted. |
+| soundType | string | Determines the crafting sound used, using sounds from the framework or added by the [[SoundType]] interop. Defaults include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
+| resultAmount | number | *Default*: `1`. The amount of the item to be crafted. |
+| scale | number | *Default*: `1.0` The scale the placed reference will be set to. Only works when registered with a placedObject or a containerConfig. |
+| materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
+| maxSteepness | number | The max angle in degrees a crafted object will be oriented to while repositioning. If not set, this value is calculated according to the type of object and how top-heavy the mesh is. |
+| previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
-| resultAmount | number | The amount of the item to be crafted. |
-| scale | number | *Default: 1.0* The scale the placed reference will be set to. Only works when registered with a placedObject or a containerConfig. |
+| rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
+| uncarryable | boolean | *Default*: `false`. Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
+| recoverEquipmentMaterials | boolean | *Default*: `false`. When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
+| craftedOnly| boolean | **Default: true** If set to false, the menu and tooltips set up in this recipe will apply to all instances of this object, even if they weren't crafted. |
+| containerConfig | [ContainerConfig](RecipeData#container-config) | If provided, crafted item will be registered as a [[CarryableContainer]] with the given configs. Incompatible with the `placedObject` field. |
 | customRequirements | list<[CustomRequirements](RecipeData#custom-requirements)> | A list of custom requirements that need to be met in order to craft the associated item. |
 | skillRequirements | list<[SkillRequirements](RecipeData#skill-requirements)> | A list of skill requirements needed to craft the associated item. |
 | toolRequirements | list<[ToolRequirements](RecipeData#tool-requirements)> | A list of tool requirements needed to craft the associated item. |
-| mesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
-| rotationAxis | boolean | *Default* `z` Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
-| previewScale | number | *Default* `1` Determines the scale of the preview mesh. |
-| uncarryable | boolean | Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
 | additionalMenuOptions | list<[AdditionalMenuOptions](RecipeData#additional-menu-options)> | A list of additional menu options that will be displayed in the crafting menu. |
-| soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
-| soundPath | string | Provide a custom sound path that will be played when an object is crafted. |
-| soundType | string | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
-| materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
-| maxSteepness | number | The max angle a crafted object will be oriented to while repositioning. |
-| recoverEquipmentMaterials | boolean | When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
 | destroyCallback | function(self, { reference }) | Called when the object is destroyed |
 | placeCallback | function(self, { reference }) | Called when the object is placed |
 | positionCallback | function(self, { reference }) | Called when the object is positioned |
@@ -32,7 +33,7 @@
 | quickActivateCallback | function(self, { reference }) | Called when the object is shift-activated |
 | successMessageCallback | function(self, {reference, item, materialsUsed, resultAmount }) | A function that returns a string to be displayed when the craftable is crafted. If not set, the default message will be used. |
 | additionalUI | function(indicator, parentElement) | A function that adds additional UI elements to the tooltip |
-| craftedOnly| boolean | **Default: true** If set to false, the menu and tooltips set up in this recipe will apply to all instances of this object, even if they weren't crafted. |
+
 
 ## Material Requirements
 | Field | Type | Description |
