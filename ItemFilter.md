@@ -21,7 +21,7 @@ Create an itemFilter to be used with a [[CarryableContainer]].
 
 ## ItemFilter.register([params](#itemfilterregister-params))
 
-Register a new ItemFilter
+Register a new ItemFilter. 
 
 ### ItemFilter.register() Params
 | Key | Type | Description |
