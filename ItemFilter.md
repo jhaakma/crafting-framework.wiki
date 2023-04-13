@@ -1,10 +1,10 @@
 Create an itemFilter to be used with a [[CarryableContainer]].
 
 # ItemFilter
-
 | function | description |
 | --- | --- |
 | ItemFilter.register([params](#itemfilterregister-params)) | Register a new ItemFilter. |
+| ItemFilter.getFilter(string) | Get an Item Filter by ID. |
 
 ### ItemFilter.register() Params
 | Key | Type | Description |
@@ -41,12 +41,6 @@ objectTypes = {
   [tes3.objectType.armor] = true,
   [tes3.objectType.weapon] = true
 }
-```
 
-## ItemFilter.getFilter(id: string)
-Get an Item Filter by ID
-
-### Example
-```lua
 CraftingFramework.ItemFilter.getFilter("equipment")
 ```
