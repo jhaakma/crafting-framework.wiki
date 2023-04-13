@@ -1,33 +1,28 @@
 The MenuActivator determines what your crafting menu will look like, what recipes it will have, and how/when it is opened. The menu can be opened by activating or equipping an item, or through a custom Lua event triggered in your mod.
 
 ## MenuActivator
+| function | description |
+| :------- | :---------- |
+| MenuActivator:new([params](MenuActivator#menuactivatornewmenuactivatordata-menuactivator)) | Creates a new MenuActivator |
+| MenuActivator:registerRecipes([params](MenuActivator#menuactivatorregisterrecipesrecipedata)) | Register a list of RecipeData and adds them to this menuActivator |
 
-### MenuActivator:new([MenuActivatorData](MenuActivatorData)): [[MenuActivator]]
-
-#### Example
+#### Examples
 ```lua
-    CraftingFramework.MenuActivator:new{
-        id = "MyMod:CustomActivatorEvent",
-        type = "event",
-        name = "Crafting Menu",
-        recipes = {
-            {
-                id = "misc_crafted_item_01",
-                description = "A misc item crafted from my_activator_01",
-                materials = {
-                    { material = "wood", count = 1 }
-                }
+local menuActivator = CraftingFramework.MenuActivator:new{
+    id = "MyMod:CustomActivatorEvent",
+    type = "event",
+    name = "Crafting Menu",
+    recipes = {
+        {
+            id = "misc_crafted_item_01",
+            description = "A misc item crafted from my_activator_01",
+            materials = {
+                { material = "wood", count = 1 }
             }
-        },
-    }, 
-```
+        }
+    },
+}, 
 
-### MenuActivator:registerRecipes([RecipeData](Recipe#recipedata)[])
-Register a list of RecipeData and adds them to this menuActivator
-
-#### Example
-```lua
-local menuActivator = CraftingFramework.MenuActivator:new(menuActivatorData)
 local recipes ={
     {
         id = "misc_crafted_item_01",
