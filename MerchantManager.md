@@ -65,7 +65,7 @@ myMerchantManager:registerEvents()
 This example shows how you can have a customisable list of merchants in your MCM, and register events so their inventories get updated in real time.
 
 ### In your MCM script
-Update the labels, description, filter etc to your use case. In this example, we're getting all merchants that sell misc items.
+Create an ExclusionsPage, filtered on whatever kinds of merchant references you want. use the template.onClose function to trigger a custom event which we'll use to reprocess the merchant inventories. 
 ```lua
 local config = require("[modName].config")
 local template = mwse.mcm.createTemplate{ name = "[modName]" }
