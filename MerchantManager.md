@@ -11,7 +11,7 @@ The MerchantManager class allows you to dynamically add items to a merchant's st
 
 ## Types
 
-### MerchantManager.new.params
+### MerchantManager.new() Params
 | Param | Type | Description |
 | --- | --- | --- |
 | modName | string | **Required** The name of your mod. Must be unique.  |
