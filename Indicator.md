@@ -3,7 +3,7 @@
 | --- | --- |
 | Indicator.register([params](#indicatorregister-params)) | Register an object with an Indicator. This will give it a tooltip with the provided name. |
 
-### Indicator.register Params
+### Indicator.register() Params
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | `objectId` | string | **Required** The id of the object to register |
