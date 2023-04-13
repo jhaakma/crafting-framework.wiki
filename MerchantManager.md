@@ -1,4 +1,4 @@
-The MerchantManager class allows you to dynamically add items to a merchant's stock. 
+The MerchantManager class allows you to dynamically add items to a merchant's stock. Simply define a list of items and their counts, a container object which maps item lists to a merchant, and then initialise a new MerchantManager with a list of containers to manage.
 
 ## MerchantManager 
 | function | description |
