@@ -16,7 +16,7 @@ The MerchantManager class allows you to dynamically add items to a merchant's st
 | --- | --- | --- |
 | modName | string | **Required** The name of your mod. Must be unique.  |
 | containers | [MerchantManager.ContainerData](#merchantmanagercontainerdata)[] | **Required** A list of containers to add to the merchant's stock. |
-| logger? | [Logger](https://mwse.github.io/MWSE/guides/logging/) | An optional logger to use for logging. |
+| logger? | [Logger](https://mwse.github.io/MWSE/guides/logging/) | An optional logger to use for logging. If none is provided, a logger will be created using `modName`. You can then change its log level using `manager.logger:setLogLevel("DEBUG")` |
 
 ### MerchantManager.ContainerData
 | Param | Type | Description |
@@ -52,10 +52,13 @@ local containers = {
     end
   }
 }
+--Create a new MerchantManager
 local myMerchantManager= CraftingFramework.MerchantManager.new{
   modName = "myModName",
   containers = containers
 }
+--Set the log level to debug, check MWSE.log to check if the manager was initialised.
 myMerchantManager.logger:setLogLevel("DEBUG")
+--Register the events
 myMerchantManager:registerEvents()
 ```
