@@ -24,7 +24,7 @@ The MerchantManager class allows you to dynamically add items to a merchant's st
 | Param | Type | Description |
 | --- | --- | --- |
 | modName | string | **Required** The name of your mod. Must be unique.  |
-| containers | [MerchantManager.ContainerData](#MerchantManager.ContainerData)[] | **Required** A list of containers to add to the merchant's stock. |
+| containers | [MerchantManager.ContainerData](#merchantmanagercontainerdata)[] | **Required** A list of containers to add to the merchant's stock. |
 | logger? | [Logger](https://mwse.github.io/MWSE/guides/logging/) | An optional logger to use for logging. |
 
 ## Full Example:
