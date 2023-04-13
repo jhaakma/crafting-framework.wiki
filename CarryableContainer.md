@@ -3,7 +3,7 @@ In vanilla, container objects can not be carried. The CarryableContainer object 
 ## CarryableContainer
 | function | description |
 | --- | --- |
-| CarryableContainer.register(params: [#carryablecontainerdata]) | Register a new carryable container. |
+| CarryableContainer.register([params](#carryablecontainerdata)) | Register a new carryable container. |
 
 ### Example
 ```lua
