@@ -30,30 +30,30 @@ The MerchantManager class allows you to dynamically add items to a merchant's st
 local CraftingFramework = require("CraftingFramework")
 --Create a list of containers
 local containers = {
-  {
-    merchantId = "ra'virr",
-    --ra'virr will always have these items in his stock
-    contents = {
-      misc_com_wood_spoon_01 = 1,
-    }
-  },
-  {
-    merchantId = "arrille",
-    --arrille will have these items in his stock if he has above 50% health
-    contents = {
-      misc_com_bottle_01 = 5,
-      misc_com_plate_01 = -1,
+    {
+        merchantId = "ra'virr",
+        --ra'virr will always have these items in his stock
+        contents = {
+            misc_com_wood_spoon_01 = 1,
+        }
     },
-    enabled = function(merchantReference)
-      --Check if the merchant has more than 50% health
-      return merchantReference.mobile.health.normalized > 0.5 
-    end
-  }
+    {
+        merchantId = "arrille",
+        --arrille will have these items in his stock if he has above 50% health
+        contents = {
+            misc_com_bottle_01 = 5,
+            misc_com_plate_01 = -1,
+        },
+        enabled = function(merchantReference)
+            --Check if the merchant has more than 50% health
+            return merchantReference.mobile.health.normalized > 0.5 
+        end
+    }
 }
 --Create a new MerchantManager
 local myMerchantManager= CraftingFramework.MerchantManager.new{
-  modName = "[modName]",
-  containers = containers
+    modName = "[modName]",
+    containers = containers
 }
 --Set the log level to debug, check MWSE.log to check if the manager was initialised.
 myMerchantManager.logger:setLogLevel("DEBUG")
