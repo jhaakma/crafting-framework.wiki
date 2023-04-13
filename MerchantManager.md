@@ -9,8 +9,6 @@ The MerchantManager class allows you to dynamically add items to a merchant's st
 | MerchantManager:processMerchantsInCell([cell](https://mwse.github.io/MWSE/types/tes3cell/)) | Processes all merchants in a cell. |
 | MerchantManager:processMerchantsInActiveCells() | Processes all merchants in all active cells. |
 
-## Types
-
 ### MerchantManager.new() Params
 | Param | Type | Description |
 | --- | --- | --- |
