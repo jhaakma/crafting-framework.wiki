@@ -110,19 +110,17 @@ template:register()
 ```
 
 ### In your main script
+When registering your MerchantManager, create a container for each merchant in the MCM list. In this example we have a single list of supplies which are shared with all merchants registered in the MCM.
 ```lua
 local CraftingFramework = require("CraftingFramework")
 local config = require("[modName].config")
 
+--List of supplies stocked by all registered merchants
 local supplies = {
     misc_com_bottle_01 = 5,
     misc_com_plate_01 = -1,
 }
 
---Helper function for creating a container that is enabled if the merchant is in the config
-local function createRegisterContainerConfig(merchantId, contents)
-    return 
-end
 --Create a container for each merchant registered in the MCM
 local containers = {}
 for merchantId, active in pairs(config.suppliesMerchants) do
@@ -131,7 +129,8 @@ for merchantId, active in pairs(config.suppliesMerchants) do
           merchantId = merchantId,
           contents = supplies,
           enabled = function (e)
-              return config.paintSuppliesMerchants[merchantId] == true
+              Disables the inventory if the merchant is later removed from the list in the MCM
+              return config.suppliesMerchants[merchantId] == true
           end
       })
     end
@@ -143,7 +142,7 @@ local myMerchantManager= CraftingFramework.MerchantManager.new{
 }
 --Register the events
 myMerchantManager:registerEvents()
---Register the event you triggered in the MCM .onClose and update the merchant inventories
+--Register the event you triggered in the MCM .onClose, register any new merchants with teh manager, and update the inventories
 event.register("[modName]:McmUpdated", function()
     --Compare list of suppliesMerchants against registeredMerchants and register any missing
     for merchantId, active in pairs(config.suppliesMerchants) do
