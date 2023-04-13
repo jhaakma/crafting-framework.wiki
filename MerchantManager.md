@@ -97,7 +97,7 @@ template:createExclusionsPage{
     },
     variable = mwse.mcm.createTableVariable{
         id = "suppliesMerchants",
-        table = config.mcm,
+        table = config,
     },
 }
 
