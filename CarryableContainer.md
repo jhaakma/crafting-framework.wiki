@@ -16,7 +16,7 @@ CraftingFramework.CarryableContainer.register{
 },
 ```
 
-### CarryableContainerData
+### CarryableContainer.register Params
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | `itemId` | string | **Required** The id of the item to use for the container |
