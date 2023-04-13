@@ -1,7 +1,7 @@
 The MerchantManager class allows you to dynamically add items to a merchant's stock. 
 
 
-## MerchantManager.new([params](#MerchantManager.new.params))
+## MerchantManager.new([params](#MerchantManager#merchantmanagernewparams-1))
 Create a new Merchant manager instance.
 
 ## MerchantManager:registerEvents()
