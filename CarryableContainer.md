@@ -14,6 +14,7 @@ CraftingFramework.CarryableContainer.register{
   hasCollision = true,
   weightModifier = 0.5,
 },
+```
 
 ### CarryableContainerData
 | Key | Type | Description |
