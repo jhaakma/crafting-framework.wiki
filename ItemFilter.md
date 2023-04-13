@@ -19,7 +19,7 @@ Create an itemFilter to be used with a [[CarryableContainer]].
 - `equipment` - armor and weapons
 - `jewelry` - rings and amulets
 
-## ItemFilter.register(params: [[#itemfilterregister-params]])
+## ItemFilter.register([params](#itemfilterregister-params))
 
 Register a new ItemFilter
 
