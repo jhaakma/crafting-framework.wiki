@@ -54,11 +54,121 @@ local containers = {
 }
 --Create a new MerchantManager
 local myMerchantManager= CraftingFramework.MerchantManager.new{
-  modName = "myModName",
+  modName = "[modName]",
   containers = containers
 }
 --Set the log level to debug, check MWSE.log to check if the manager was initialised.
 myMerchantManager.logger:setLogLevel("DEBUG")
 --Register the events
 myMerchantManager:registerEvents()
+```
+
+## Example with MCM Merchant List
+This example shows how you can have a customisable list of merchants in your MCM, and register events so their inventories get updated in real time.
+
+### In your MCM script
+Update the labels, description, filter etc to your use case. In this example, we're getting all merchants that sell misc items.
+```lua
+local config = require("[modName].config")
+local template = mwse.mcm.createTemplate{ name = "[modName]" }
+template:createExclusionsPage{
+    label = "Supplies Merchants",
+    description = "Select which merchants sell supplies.",
+    leftListLabel = "Supplies Merchants",
+    rightListLabel = "Excluded Merchants",
+    filters = {
+        {
+            label = "",
+            callback = function()
+                local npcs = {}
+                for obj in tes3.iterateObjects(tes3.objectType.npc) do
+                    ---@cast obj tes3npc
+                    if obj.class and obj.class.bartersMiscItems then
+                        local id = obj.id:lower()
+                        npcs[id] = true
+                    end
+                end
+                local npcsList = {}
+                for npc, _ in pairs(npcs) do
+                    table.insert(npcsList, npc)
+                end
+                table.sort(npcsList)
+                return npcsList
+            end
+        }
+    },
+    variable = mwse.mcm.createTableVariable{
+        id = "suppliesMerchants",
+        table = config.mcm,
+    },
+}
+
+--Trigger an event when the MCM is closed, so we can update the merchant inventories
+template.onClose = function()
+    mwse.saveConfig("[modName]", config)
+    event.trigger("[modName]:McmUpdated")--rename this event
+end
+template:register()
+```
+
+### In your main script
+```lua
+local CraftingFramework = require("CraftingFramework")
+local config = require("[modName].config")
+
+local supplies = {
+    misc_com_bottle_01 = 5,
+    misc_com_plate_01 = -1,
+}
+
+--Helper function for creating a container that is enabled if the merchant is in the config
+local function createRegisterContainerConfig(merchantId, contents)
+    return 
+end
+--Create a container for each merchant registered in the MCM
+local containers = {}
+for merchantId, active in pairs(config.suppliesMerchants) do
+    if active then
+        table.insert(containers, {
+          merchantId = merchantId,
+          contents = supplies,
+          enabled = function (e)
+              return config.paintSuppliesMerchants[merchantId] == true
+          end
+      })
+    end
+end
+
+local myMerchantManager= CraftingFramework.MerchantManager.new{
+  modName = "[modName]",
+  containers = containers
+}
+--Register the events
+myMerchantManager:registerEvents()
+--Register the event you triggered in the MCM .onClose and update the merchant inventories
+event.register("[modName]:McmUpdated", function()
+    --Compare list of suppliesMerchants against registeredMerchants and register any missing
+    for merchantId, active in pairs(config.suppliesMerchants) do
+        merchantId = string.lower(merchantId)
+        if active then
+            if not manager.registeredContainers[merchantId] then
+                manager:registerMerchantContainer(createRegisterContainerConfig(merchantId, config.merchantPaintingSupplies))
+            end
+        end
+    end
+    manager:processMerchantsInActiveCells()
+end)
+```
+
+### [modName].config.lua example
+An example of a config that can be used across multiple scripts, with a default list of supplies merchants.
+```lua
+return mwse.loadConfig("[modName]", {
+    mcm = {
+        suppliesMerchants = {
+            ["arrille"] = true,
+            ["ra'virr"] = true,
+        }
+    }
+})
 ```
