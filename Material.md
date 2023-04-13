@@ -1,6 +1,6 @@
 The Crafting Framework's Material system is designed to maximise mod compatibility by allowing items added by different mods to count towards the same material requirement in a recipe. For example, if Mod A adds `mod_a_metal_01`, and Mod B adds `mod_b_steel` as a "Metal" material, and each mod requires "Metal" as a material requirement in their recipes, both items will be considered valid Metal materials to craft with. 
 
-If your recipes require specific, unique items to craft with, you can simply provide the object id in the `material` field in the [Material Requirements](Recipe#material-requirements) table when creating the recipe. This will register that object as its own Material automatically. However, if you want to use more generic materials for inter-mod compatibility, such as wood, fabric and metal, you can register them as a Material with the below API.
+If your recipes require specific, unique items to craft with, you can simply provide the object id in the `material` field in the [Material Requirements](RecipeData#material-requirements) table when creating the recipe. This will register that object as its own Material automatically. However, if you want to use more generic materials for inter-mod compatibility, such as wood, fabric and metal, you can register them as a Material with the below API.
 
 ## Material
 | function | description |
