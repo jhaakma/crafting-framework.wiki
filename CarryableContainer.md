@@ -5,7 +5,7 @@ In vanilla, container objects can not be carried. The CarryableContainer object 
 | --- | --- |
 | CarryableContainer.register([params](#carryablecontainerregister-params)) | Register a new carryable container. |
 
-### CarryableContainer.register Params
+### CarryableContainer.register() Params
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | `itemId` | string | **Required** The id of the item to use for the container |
