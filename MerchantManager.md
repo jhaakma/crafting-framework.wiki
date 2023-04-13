@@ -3,7 +3,7 @@ The MerchantManager class allows you to dynamically add items to a merchant's st
 ## MerchantManager 
 | function | description |
 | --- | --- |
-| MerchantManager.new([params](#merchantmanagernewparams)) | Creates a new MerchantManager object. |
+| MerchantManager.new([params](#merchantmanagernew-params)) | Creates a new MerchantManager object. |
 | MerchantManager:registerEvents() | Registers the events needed to add items to the merchant's stock. |
 | MerchantManager:processMerchant([reference](https://mwse.github.io/MWSE/types/tes3reference/)) | Processes a merchant, creating a container if it doesn't exist, and populating it with the contents list. |
 | MerchantManager:processMerchantsInCell([cell](https://mwse.github.io/MWSE/types/tes3cell/)) | Processes all merchants in a cell. |
