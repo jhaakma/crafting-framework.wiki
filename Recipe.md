@@ -52,11 +52,10 @@ recipe:unlearn()
 
 ## Recipe Examples
 
+A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft:
 ```lua
 local CraftingFramework = include("CraftingFramework")
 if not CraftingFramework then return end
-
---A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft
 local recipes = {
     {
         id = "recipe_toy_car_01",
@@ -83,9 +82,28 @@ CraftingFramework.MenuActivator:new{
     id = "activator_id",
     type = "activate",
     recipes = recipes
+}
+```
 
---Getting an existing recipe and learning it (when `knownByDefault` is false)
+Getting an existing recipe and learning it (when `knownByDefault` is false):
+```lua
 local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
 recipe:learn()
+```
+
+Adding a recipe to an existing crafting menu from another mod:
+```lua
+local recipes = {
+   --add standard crafting framework recipe configs here
 }
+
+local function registerAshfallRecipes(e)
+    local bushcraftingActivator = e.menuActivator
+    if bushcraftingActivator then
+        for _, recipe in ipairs(recipes) do
+          bushcraftingActivator:addRecipe(recipe)
+        end
+    end
+end
+event.register("Ashfall:ActivateBushcrafting:Registered", registerAshfallRecipes)
 ```
