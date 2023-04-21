@@ -101,7 +101,7 @@ local function registerAshfallRecipes(e)
     local bushcraftingActivator = e.menuActivator
     if bushcraftingActivator then
         for _, recipe in ipairs(recipes) do
-          bushcraftingActivator:addRecipe(recipe)
+          bushcraftingActivator:registerRecipe(recipe)
         end
     end
 end
