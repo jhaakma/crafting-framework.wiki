@@ -98,6 +98,7 @@ local recipes = {
 }
 
 local function registerAshfallRecipes(e)
+    ---@type CraftingFramework.MenuActivator
     local bushcraftingActivator = e.menuActivator
     if bushcraftingActivator then
         for _, recipe in ipairs(recipes) do
