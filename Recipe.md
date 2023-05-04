@@ -97,14 +97,13 @@ local recipes = {
    --add standard crafting framework recipe configs here
 }
 
-local function registerAshfallRecipes(e)
+local function registerRecipes(e)
     ---@type CraftingFramework.MenuActivator
-    local bushcraftingActivator = e.menuActivator
-    if bushcraftingActivator then
+    if e.menuActivator then
         for _, recipe in ipairs(recipes) do
-          bushcraftingActivator:registerRecipe(recipe)
+          e.menuActivator(recipe)
         end
     end
 end
-event.register("Ashfall:ActivateBushcrafting:Registered", registerAshfallRecipes)
+event.register("[MENU_ACTIVATOR_ID]:Registered", registerRecipes)
 ```
