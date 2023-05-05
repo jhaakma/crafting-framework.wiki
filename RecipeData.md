@@ -8,7 +8,7 @@
 | `name` | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
 | `placedObject` | string | If the object being placed is different from the object that is picked up by the player, use `craftableId` for the held object id and `placedObject` for the id of the object that is placed in the world. If no object exists with the `placedObject` id, then a static object will be created using the name and mesh of the `craftableId` object. This allows a carryable item to have collision when placed. Incompatible with the `containerConfig` field. |
 | `previewMesh` | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
-| `previewImage` | string | The path to the image (relative to Data Files) that will be displayed in the preview pane in the crafting menu. Supercedes `previewMesh` and object mesh. Recommended size: 256x256. Example: `previewImage = "textures\\myMod\\myImages.tga"` |
+| `previewImage` | string | The path to the image (relative to Data Files) that will be displayed in the preview pane in the crafting menu. Supercedes `previewMesh` and object mesh. Recommended size: 256x256. Example: `previewImage = "textures\\my_image.tga"` |
 | `soundId` | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
 | `soundPath` | string | Provide a custom sound path that will be played when an object is crafted. |
 | `soundType` | string | Determines the crafting sound used, using sounds from the framework or added by the [[SoundType]] interop. Defaults include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
