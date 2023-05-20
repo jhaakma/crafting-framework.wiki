@@ -1,41 +1,47 @@
 | Key | Type | Description |
-| :--| :--- | :---------- |
-| `id` | string | **Required** A unique identifier for this recipe, so it can be retrieved later. |
-| `craftableId` | string  | **Required** The id of the object crafted by this recipe. |
-| `materials` | list<[MaterialRequirements](RecipeData#material-requirements)> | **Required.** A list of materials required by this recipe. |
-| `description` | string | The description of the recipe. Used in various UIs. |
-| `category` | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
-| `name` | string | The name of the recipe displayed in the menu. If not set, it will use the name of the crafted object. |
-| `placedObject` | string | If the object being placed is different from the object that is picked up by the player, use `craftableId` for the held object id and `placedObject` for the id of the object that is placed in the world. If no object exists with the `placedObject` id, then a static object will be created using the name and mesh of the `craftableId` object. This allows a carryable item to have collision when placed. Incompatible with the `containerConfig` field. |
-| `noResult` | boolean | *Defualt*: `false`. If `true`, no object or item will actually be crafted. Instead, use craftCallback to implement a custom result. |
-| `persist` | boolean |  *Default*: `true`. If `false`, the recipe will not be saved to the global recipe list and can't be accessed with Recipe.getRecipe. |
-| `previewMesh` | string | This is path (relative to Data Files/Meshes) to the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
-| `previewImage` | string | The path to the image (relative to Data Files) that will be displayed in the preview pane in the crafting menu. Supercedes `previewMesh` and object mesh. Recommended size: 256x256. Example: `previewImage = "textures\\my_image.tga"` |
-| `soundId` | string | Provide a sound ID (for a sound registered in the CS) that will be played when the object is crafted. |
-| `soundPath` | string | Provide a custom sound path that will be played when an object is crafted. |
-| `soundType` | string | Determines the crafting sound used, using sounds from the framework or added by the [[SoundType]] interop. Defaults include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve". |
-| `resultAmount` | number | *Default*: `1`. The amount of the item to be crafted. |
-| `scale` | number | *Default*: `1.0` The scale the placed reference will be set to. Only works when registered with a placedObject or a containerConfig. |
-| `materialRecovery` | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM. |
-| `maxSteepness` | number | The max angle in degrees a crafted object will be oriented to while repositioning. If not set, this value is calculated according to the type of object and how top-heavy the mesh is. |
-| `previewScale` | number | *Default* `1`. Determines the scale of the preview mesh. |
-| `knownByDefault` | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
-| `rotationAxis` | boolean | *Default* `z`. Determines about which axis the preview mesh will rotate around. Adding a `-` prefix will flip the mesh 180 degrees. Valid values: "x", "y", "z", "-x", "-y", "-z". |
-| `uncarryable` | boolean | *Default*: `false`. Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator. |
-| `recoverEquipmentMaterials` | boolean | *Default*: `false`. When set to true, and the crafted object is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials. |
-| `craftedOnly`| boolean | *Default:* `true`. If set to false, the menu and tooltips set up in this recipe will apply to all instances of this object, even if they weren't crafted. |
-| `containerConfig` | [ContainerConfig](RecipeData#container-config) | If provided, crafted item will be registered as a [[CarryableContainer]] with the given configs. Incompatible with the `placedObject` field. |
-| `customRequirements` | list<[CustomRequirements](RecipeData#custom-requirements)> | A list of custom requirements that need to be met in order to craft the associated item. |
-| `skillRequirements` | list<[SkillRequirements](RecipeData#skill-requirements)> | A list of skill requirements needed to craft the associated item. |
-| `toolRequirements` | list<[ToolRequirements](RecipeData#tool-requirements)> | A list of tool requirements needed to craft the associated item. |
-| `additionalMenuOptions` | list<[AdditionalMenuOptions](RecipeData#additional-menu-options)> | A list of additional menu options that will be displayed in the crafting menu. |
-| `destroyCallback` | function(self, { reference }) | Called when the object is destroyed |
-| `placeCallback` | function(self, { reference }) | Called when the object is placed |
-| `positionCallback` | function(self, { reference }) | Called when the object is positioned |
-| `craftCallback` | function(self, { reference, item, materialsUsed }) | Called when the object is crafted |
-| `quickActivateCallback` | function(self, { reference }) | Called when the object is shift-activated |
-| `successMessageCallback` | function(self, {reference, item, materialsUsed, resultAmount }) | A function that returns a string to be displayed when the craftable is crafted. If not set, the default message will be used. |
-| `additionalUI` | function(indicator, parentElement) | A function that adds additional UI elements to the tooltip |
+| --- | --- | --- |
+| id | string | **Required** This is the unique identifier used to identify this `recipe`. This id is used when fetching an existing Recipe from the `Recipe` API. |
+| craftableId | string | **Required.** The id of the object crafted by this recipe |
+| description | string | The description of the recipe, displayed in the crafting menu. |
+| persist | boolean | *Default*: `true`. If `false`, the recipe will not be saved to the global recipe list and can't be accessed with Recipe.getRecipe. |
+| noResult | boolean | *Defualt*: `false`. If `true`, no object or item will actually be crafted. Instead, use craftCallback to implement a custom result. |
+| materials | CraftingFramework.MaterialRequirement[] | **Required.** A table with the materials required by this recipe. |
+| timeTaken | number | The time taken to craft the associated object. Currently, doesn't serve a purpose within Crafting Framework, but it can be used to implement custom mechanics. |
+| knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
+| knowledgeRequirement | fun(self: CraftingFramework.Recipe): boolean | A callback which determines whether the player should know how to craft this recipe at the time the menu is opened. This is an alternative approach to using the knownByDefault/learn/unlearn params, and will override their functionality. |
+| skillRequirements | CraftingFramework.SkillRequirement.data[] | A table with the skill requirements needed to craft the associated item. |
+| toolRequirements | CraftingFramework.ToolRequirement.data[] | A table with the tool requirements needed to craft the associated item. |
+| category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
+| name | string | The name of the craftable displayed in the menu. If not set, it will use the name of the craftable object |
+| placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world |
+| containerConfig | CarryableContainer.containerConfig | If provided, crafted item will be registered as a carryable container. |
+| uncarryable | boolean | Treats the crafted item as uncarryable even if the object type otherwise would be carryable. This will make the object be crafted immediately into the world and remove the Pick Up button from the menu. Not required if the crafted object is already uncarryable, such as a static or activator |
+| additionalMenuOptions | craftingFrameworkMenuButtonData[] | A list of additional menu options that will be displayed in the craftable menu |
+| soundId | string | Provide a sound ID (for a sound registered in the CS) that will be played when the craftable is crafted |
+| soundPath | string | Provide a custom sound path that will be played when an craftable is crafted |
+| soundType | CraftingFramework.Craftable.SoundType | Determines the crafting sound used, using sounds from the framework or added by interop. These include: "fabric", "wood", "leather", "rope", "straw", "metal" and "carve." |
+| materialRecovery | number | The percentage of materials used to craft the item that will be recovered. Overrides the default amount set in the Crafting Framework MCM |
+| maxSteepness | number | The max angle a crafted object will be oriented to while repositioning |
+| resultAmount | number | The amount of the item to be crafted |
+| scale | number | *Default*: `1.0`. The scale the item will be set to when placed. |
+| recoverEquipmentMaterials | boolean | When set to true, and the craftable is an armor or weapon item, equipping it when it has 0 condition will destroy it and salvage its materials |
+| destroyCallback | fun(self : CraftingFramework.Craftable, e: CraftingFramework.Craftable.callback.params) | Called when the object is destroyed |
+| placeCallback | fun(self : CraftingFramework.Craftable, e: CraftingFramework.Craftable.callback.params) | Called when the object is placed |
+| positionCallback | fun(self : CraftingFramework.Craftable, e: CraftingFramework.Craftable.callback.params) | Called when the object is positioned |
+| craftCallback | fun(self: CraftingFramework.Craftable, e: CraftingFramework.Craftable.craftCallback.params) | Called when the object is crafted |
+| quickActivateCallback | fun(self: CraftingFramework.Craftable, e: CraftingFramework.Craftable.callback.params) | Called when the object is shift-activated |
+| successMessageCallback | fun(self: CraftingFramework.Craftable, e: CraftingFramework.Craftable.SuccessMessageCallback.params): string | A function that returns a string to be displayed when the craftable is crafted. If not set, the default message will be used. |
+| previewMesh | string | This is the mesh override for the preview pane in the crafting menu. If no mesh is present, the 3D model of the associated item will be used. |
+| previewImage | string | The path to the image that will be displayed in the preview pane in the crafting menu. If no image is present, the 3D model of the associated item will be used. |
+| rotationAxis | craftingFrameworkRotationAxis | **Default "z"** Determines about which axis the preview mesh will rotate around. Defaults to the z axis. |
+| previewScale | number | **Default 1** Determines the scale of the preview mesh. |
+| previewHeight | number | **Default 1** Determines the height of the mesh in the preview window. |
+| additionalUI | fun(self: CraftingFramework.Indicator, parent: tes3uiElement) | A function that adds additional UI elements to the tooltip. |
+| craftedOnly | boolean | **Default true** If true, the object must be crafted in order to have the functionality and tooltips registered by the recipe. If false, any object of this type will have the position menu and tooltips etc applied. You should only set this to false for objects that are unique to your mod. |
+| keepMenuOpen | boolean | **Default false** If true, the menu will not close after the object is crafted. This is useful for objects that have additional options in the menu. |
+| placementSetting | CraftingFramework.Positioner.PlacementSetting | **Default "default"** Determines the placement setting used by the positioner. This can be used to override the default placement setting for a specific recipe. |
+| blockPlacementSettingToggle | boolean | **Default false** If true, the placement setting toggle will be disabled for this recipe. This is useful for recipes that have a specific placement setting. |
+| pinToWall | boolean | **Default false** If true, the object will be pinned to the wall when placed. This is useful for objects that are intended to be placed on walls. |
 
 
 ## Material Requirements
