@@ -35,7 +35,7 @@
 | previewImage | string | The path to the image that will be displayed in the preview pane in the crafting menu. If no image is present, the 3D model of the associated item will be used. |
 | rotationAxis | craftingFrameworkRotationAxis | **Default "z"** Determines about which axis the preview mesh will rotate around. Defaults to the z axis. |
 | previewScale | number | **Default 1** Determines the scale of the preview mesh. |
-| previewHeight | number | **Default 1** Determines the height of the mesh in the preview window. |
+| previewHeight | number | **Default 0** Determines the height of the mesh in the preview window. |
 | additionalUI | fun(self: CraftingFramework.Indicator, parent: tes3uiElement) | A function that adds additional UI elements to the tooltip. |
 | craftedOnly | boolean | **Default true** If true, the object must be crafted in order to have the functionality and tooltips registered by the recipe. If false, any object of this type will have the position menu and tooltips etc applied. You should only set this to false for objects that are unique to your mod. |
 | keepMenuOpen | boolean | **Default false** If true, the menu will not close after the object is crafted. This is useful for objects that have additional options in the menu. |
