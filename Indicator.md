@@ -1,3 +1,5 @@
+Registering an Indicator allows you to define custom tooltips for static references. 
+
 ## Indicator
 | function | description |
 | --- | --- |
