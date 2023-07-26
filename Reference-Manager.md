@@ -12,8 +12,8 @@ The `ReferenceManager` class is a Lua script that allows you to manage and keep 
 
 | Name                      | Parameters                                                 | Returns                    | Description                                                                                                 |
 |---------------------------|------------------------------------------------------------|----------------------------|-------------------------------------------------------------------------------------------------------------|
-| `ReferenceManager:new`    | `params: `[constructorparams](Reference-Manager#constructorparams) | `CraftingFramework.ReferenceManager` | Constructs a new instance of the `ReferenceManager` class. If `id` is provided, the manager is registered. |
-| `ReferenceManager.get`    | `id: string`                                               | `CraftingFramework.ReferenceManager` | Retrieves a registered reference manager by its ID.                                                         |
+| `ReferenceManager:new`    | `params: `[constructorparams](Reference-Manager#constructorparams) | `ReferenceManager` | Constructs a new instance of the `ReferenceManager` class. If `id` is provided, the manager is registered. |
+| `ReferenceManager.get`    | `id: string`                                               | `ReferenceManager` | Retrieves a registered reference manager by its ID.                                                         |
 | `ReferenceManager.registerReference` | `reference: tes3reference`                                  | -                          | Registers a reference against any valid managers. Called when a reference is activated.                   |
 | `ReferenceManager.unregisterReference` | `reference: tes3reference`                                | -                          | Unregisters a reference from any managers it is no longer valid for. Called when a reference is deactivated. |
 
