@@ -8,7 +8,7 @@ The `ReferenceManager` class is a Lua script that allows you to manage and keep 
 |-------------|-------------------------|-------------------------------------------------------------------------------------------------|
 | `id`          | `string` | The ID of the registered manager. If provided, the manager can be accessed with `ReferenceManager.get(id)`. |
 | `requirements` | `function(self, tes3reference)`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
-| `onActivated` | `function` | A callback function that is triggered when a reference is activated. |
+| `onActivated` | `function(self, tes3reference)` | A callback function that is triggered when a reference is activated. |
 | `references`  | `table<tes3reference, any>` | A set of active references that have been added to the manager. Each reference is associated with an empty table for custom data. |
 
 ### Static Methods
@@ -47,7 +47,7 @@ The `ReferenceManager` constructor accepts a table of parameters with the follow
 |---------------|--------------|-------------------------------------------------------------------------------------------------|
 | `requirements` | `function(self, tes3reference)`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
 | `id`          | `string` (optional) | The ID of the registered manager. If provided, the manager can be accessed with `ReferenceManager.get(id)`. |
-| `onActivated` | `function` (optional) | A callback function that is triggered when a reference is activated. |
+| `onActivated` | `function(self, tes3reference)` (optional) | A callback function that is triggered when a reference is activated. |
 | `logger`      | `mwseLogger` (optional) | A logger to use for this manager. If not provided, a logger will be created with the ID of the manager. If no ID is provided, the default `ReferenceManager` logger will be used. |
 
 
