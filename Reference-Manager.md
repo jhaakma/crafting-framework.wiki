@@ -1,14 +1,14 @@
 The `ReferenceManager` class is a Lua script that allows you to manage and keep track of references that meet specific requirements. This class enables you to add, remove, and iterate through active references while executing custom callback functions when references are activated. Additionally, it supports registering multiple reference managers, each with its own set of requirements and callbacks.
 
-### Class `CraftingFramework.ReferenceManager`
+## ReferenceManager
 
-#### Fields
+### Fields
 
 | Name        | Type                    | Description                                                                                     |
 |-------------|-------------------------|-------------------------------------------------------------------------------------------------|
 | references  | `table<tes3reference, any>` | A set of active references that have been added to the manager. Each reference is associated with an empty table for custom data. |
 
-#### Static Methods
+### Static Methods
 
 | Name                      | Parameters                                                 | Returns                    | Description                                                                                                 |
 |---------------------------|------------------------------------------------------------|----------------------------|-------------------------------------------------------------------------------------------------------------|
@@ -17,7 +17,7 @@ The `ReferenceManager` class is a Lua script that allows you to manage and keep 
 | `ReferenceManager.registerReference` | `reference: tes3reference`                                  | -                          | Registers a reference against any valid managers. Called when a reference is activated.                   |
 | `ReferenceManager.unregisterReference` | `reference: tes3reference`                                | -                          | Unregisters a reference from any managers it is no longer valid for. Called when a reference is deactivated. |
 
-#### Methods
+### Methods
 
 | Name                      | Parameters                                                 | Description                                                                                     |
 |---------------------------|------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
@@ -25,19 +25,19 @@ The `ReferenceManager` class is a Lua script that allows you to manage and keep 
 | `ReferenceManager:removeReference` | `reference: tes3reference`                                 | Removes a reference from the manager.                                                         |
 | `ReferenceManager:iterateReferences` | `callback: fun(ref: tes3reference, refData: any)`          | Executes a callback for each reference in the manager.                                       |
 
-#### Events
+### Events
 
 The class also handles two MWSE events for reference activation and deactivation:
 
-##### `referenceActivated` Event
+#### `referenceActivated` Event
 - **Event Data**: referenceActivatedEventData
 - **Description**: Triggered when a reference is activated. It calls `ReferenceManager.registerReference(e.reference)`.
 
-##### `referenceDeactivated` Event
+#### `referenceDeactivated` Event
 - **Event Data**: referenceDeactivatedEventData
 - **Description**: Triggered when a reference is deactivated. It calls `ReferenceManager.unregisterReference(e.reference)`.
 
-### ConstructorParams
+## ConstructorParams
 The `ReferenceManager` constructor accepts a table of parameters with the following fields:
 
 | Name          | Type         | Description                                                                                     |
@@ -48,7 +48,7 @@ The `ReferenceManager` constructor accepts a table of parameters with the follow
 | `logger`      | `mwseLogger` (optional) | A logger to use for this manager. If not provided, a logger will be created with the ID of the manager. If no ID is provided, the default `ReferenceManager` logger will be used. |
 
 
-#### Example Usage
+## Example Usage
 
 ```lua
 -- Load the required dependencies (MWSE and CraftingFramework.util.Util) before using the ReferenceManager class.
