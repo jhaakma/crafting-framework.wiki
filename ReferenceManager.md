@@ -1,5 +1,7 @@
 The `ReferenceManager` class is a Lua script that allows you to manage and keep track of references that meet specific requirements. This class enables you to add, remove, and iterate through active references while executing custom callback functions when references are activated. Additionally, it supports registering multiple reference managers, each with its own set of requirements and callbacks.
 
+References that meet the requirements for the reference manager will be automatically added to the manager's reference list when that reference is activated, and removed from the list when it is deactivated (i.e invalidated or deleted). Referenecs are also removed from the list if they no longer meet the requirements when `referenceManager:iterateReferences` is called.
+
 ### Fields
 
 | Name        | Type                    | Description                                                                                     |
