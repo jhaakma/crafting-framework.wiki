@@ -45,7 +45,7 @@ The `ReferenceManager` constructor accepts a table of parameters with the follow
 
 | Name          | Type         | Description                                                                                     |
 |---------------|--------------|-------------------------------------------------------------------------------------------------|
-| `requirements` | `function`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
+| `requirements` | `fun(ReferenceManager, tes3reference)`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
 | `id`          | `string` (optional) | The ID of the registered manager. If provided, the manager can be accessed with `ReferenceManager.get(id)`. |
 | `onActivated` | `function` (optional) | A callback function that is triggered when a reference is activated. |
 | `logger`      | `mwseLogger` (optional) | A logger to use for this manager. If not provided, a logger will be created with the ID of the manager. If no ID is provided, the default `ReferenceManager` logger will be used. |
@@ -57,7 +57,7 @@ The `ReferenceManager` constructor accepts a table of parameters with the follow
 -- Load the required dependencies (MWSE and CraftingFramework.util.Util) before using the ReferenceManager class.
 
 -- Define a requirements function.
-local function isValidReference(ref)
+local function isValidReference(_, reference)
     -- Add your custom logic to determine if the reference is valid for this manager.
     return ref.object.objectType == tes3.objectType.npc
 end
