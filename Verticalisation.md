@@ -20,7 +20,7 @@ Identify the parts of the mesh that need to remain vertical. Add a named NiNode 
 
 In your mod's `main.lua` file or the appropriate script, include the `CraftingFramework.components.Verticaliser` module. This will ensure that verticalisation is active so long as the user has both your mod and Crafting Framework installed. 
 
-e.g
+e.g:
 ```lua
 -- main.lua
 include("CraftingFramework.components.Verticaliser")
