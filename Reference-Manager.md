@@ -37,6 +37,17 @@ The class also handles two MWSE events for reference activation and deactivation
 - **Event Data**: referenceDeactivatedEventData
 - **Description**: Triggered when a reference is deactivated. It calls `ReferenceManager.unregisterReference(e.reference)`.
 
+### ConstructorParams
+The `ReferenceManager` constructor accepts a table of parameters with the following fields:
+
+| Name          | Type         | Description                                                                                     |
+|---------------|--------------|-------------------------------------------------------------------------------------------------|
+| `requirements` | `function`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
+| `id`          | `string` (optional) | The ID of the registered manager. If provided, the manager can be accessed with `ReferenceManager.get(id)`. |
+| `onActivated` | `function` (optional) | A callback function that is triggered when a reference is activated. |
+| `logger`      | `mwseLogger` (optional) | A logger to use for this manager. If not provided, a logger will be created with the ID of the manager. If no ID is provided, the default `ReferenceManager` logger will be used. |
+
+
 #### Example Usage
 
 ```lua
