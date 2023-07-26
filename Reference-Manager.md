@@ -7,7 +7,7 @@ The `ReferenceManager` class is a Lua script that allows you to manage and keep 
 | Name        | Type                    | Description                                                                                     |
 |-------------|-------------------------|-------------------------------------------------------------------------------------------------|
 | `id`          | `string` | The ID of the registered manager. If provided, the manager can be accessed with `ReferenceManager.get(id)`. |
-| `requirements` | `function(self, tes3reference`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
+| `requirements` | `function(self, tes3reference)`   | A function that takes a `tes3reference` as input and returns a boolean value indicating whether the reference is valid for this manager. |
 | `onActivated` | `function` | A callback function that is triggered when a reference is activated. |
 | `references`  | `table<tes3reference, any>` | A set of active references that have been added to the manager. Each reference is associated with an empty table for custom data. |
 
