@@ -1,7 +1,5 @@
 The `ReferenceManager` class is a Lua script that allows you to manage and keep track of references that meet specific requirements. This class enables you to add, remove, and iterate through active references while executing custom callback functions when references are activated. Additionally, it supports registering multiple reference managers, each with its own set of requirements and callbacks.
 
-## ReferenceManager
-
 ### Fields
 
 | Name        | Type                    | Description                                                                                     |
