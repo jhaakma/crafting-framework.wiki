@@ -9,8 +9,9 @@
 | timeTaken | number | The time taken to craft the associated object. Currently, doesn't serve a purpose within Crafting Framework, but it can be used to implement custom mechanics. |
 | knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | knowledgeRequirement | fun(self: CraftingFramework.Recipe): boolean | A callback which determines whether the player should know how to craft this recipe at the time the menu is opened. This is an alternative approach to using the knownByDefault/learn/unlearn params, and will override their functionality. |
-| skillRequirements | CraftingFramework.SkillRequirement.data[] | A table with the skill requirements needed to craft the associated item. |
-| toolRequirements | CraftingFramework.ToolRequirement.data[] | A table with the tool requirements needed to craft the associated item. |
+| skillRequirements | CraftingFramework.SkillRequirement.data[] | A list of skill requirements needed to craft the associated item. |
+| toolRequirements | CraftingFramework.ToolRequirement.data[] | A list of tool requirements needed to craft the associated item. |
+| customRequirements | CraftingFramework.CustomRequirement.data[] | A list of custom requirements needed to craft the associated item. |
 | category | string | *Default*: `"Other"`. This is the category in which the recipe will appear in the crafting menu. |
 | name | string | The name of the craftable displayed in the menu. If not set, it will use the name of the craftable object |
 | placedObject | string | If the object being placed is different from the object that is picked up by the player, use `id` for the held object id and `placedObject` for the id of the object that is placed in the world |
