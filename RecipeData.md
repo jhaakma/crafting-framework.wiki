@@ -94,5 +94,5 @@
 | ----- | ---- | ----------- |
 | `capacity` | number | **Required** The capacity of the container |
 | `filter` | string | The id of the filter to use for the container |
-| `hasCollision` | boolean | If set to true, the in-world reference will be an actual container, rather than the  |placed misc item. This will give it collision, but also means it can't be as easily moved
+| `hasCollision` | boolean | If set to true, the in-world reference will be an actual container, rather than the placed misc item. This will give it collision, but also means it can't be as easily moved. |
 | `weightModifier` | number | The weight of the contents of this container will be multiplied by this value. |
