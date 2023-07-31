@@ -28,28 +28,6 @@ local recipeId = "misc_crafted_item_01"
 local recipe = CraftingFramework.Recipe.getRecipe(recipeId)
 ```
 
-### Recipe:learn()
-Adds a recipe to the `knownRecipes` list for the player, allowing it to appear in crafting menus.
-
-*Note: Recipes are known by default unless the `knownByDefault` flag is set to false in the [RecipeData] when creating a recipe. 
-
-#### Example
-```lua
-local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
-recipe:learn()
-```
-
-### Recipe:unlearn()
-Removes a recipe from the `knownRecipes` list for the player, so it will no longer show up in crafting menus.
-
-*Note: Recipes are known by default unless the `knownByDefault` flag is set to false in the [RecipeData](Recipe#recipeData) when creating a recipe. 
-
-#### Example
-```lua
-local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
-recipe:unlearn()
-```
-
 ## Recipe Examples
 
 A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft:
@@ -83,12 +61,6 @@ CraftingFramework.MenuActivator:new{
     type = "activate",
     recipes = recipes
 }
-```
-
-Getting an existing recipe and learning it (when `knownByDefault` is false):
-```lua
-local recipe = CraftingFramework.Recipe.getRecipe(recipe_id)
-recipe:learn()
 ```
 
 Adding a recipe to an existing crafting menu from another mod:
