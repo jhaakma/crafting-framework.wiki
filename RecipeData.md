@@ -7,7 +7,6 @@
 | noResult | boolean | *Defualt*: `false`. If `true`, no object or item will actually be crafted. Instead, use craftCallback to implement a custom result. |
 | materials | CraftingFramework.MaterialRequirement[] | **Required.** A table with the materials required by this recipe. |
 | timeTaken | number | The time taken to craft the associated object. Currently, doesn't serve a purpose within Crafting Framework, but it can be used to implement custom mechanics. |
-| knownByDefault | boolean | *Default*: `true`. Controls whether the player knows this recipe from the game start. |
 | knowledgeRequirement | fun(self: CraftingFramework.Recipe): boolean | A callback which determines whether the player should know how to craft this recipe at the time the menu is opened. This is an alternative approach to using the knownByDefault/learn/unlearn params, and will override their functionality. |
 | skillRequirements | CraftingFramework.SkillRequirement.data[] | A list of skill requirements needed to craft the associated item. |
 | toolRequirements | CraftingFramework.ToolRequirement.data[] | A list of tool requirements needed to craft the associated item. |
