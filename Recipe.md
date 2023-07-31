@@ -30,7 +30,8 @@ local recipe = CraftingFramework.Recipe.getRecipe(recipeId)
 
 ## Recipe Examples
 
-A recipe for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft:
+Add two recipes. One for a toy car that would get added to the player's inventory. Requires one "misc_toy_body" and 4 "misc_wheel" items to craft. A second for a chair that is directly placed in-world when crafted, requiring 6 wood to craft. The knowledgeRequirement function ensures the recipe only appears in the crafting menu if the `tes3.player.data.knowsChairRecipe` value has been set.
+
 ```lua
 local CraftingFramework = include("CraftingFramework")
 if not CraftingFramework then return end
@@ -52,7 +53,10 @@ local recipes = {
         materials = {
             { material = "wood", count = 6 }
         }
-        category = "Furniture"
+        category = "Furniture",
+        knowledgeRequirement = function(_)
+            return tes3.player.data.knowsChairRecipe == true
+        end,
     }
 }
 
