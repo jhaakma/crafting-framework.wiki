@@ -1,6 +1,6 @@
 # The Crafting Framework
 
-## Creating a Crafting System
+## Create a Crafting System
 
 The Crafting Framework allows you to easily create a simple crafting system with minimal configs, while providing plenty of customisability for more advanced systems. Creating a crafting system generally requires the following three steps: [registering Materials](Home#step-1-register-your-materials), [creating a list of recipes](Home#step-2-create-your-recipes), and [registering your Menu Activator](Home#step-3-register-a-menu-activator).
 
@@ -25,6 +25,27 @@ See the [[Recipe]] section for how to create them.
 The Menu Activator is the starting point of your crafting system. It determines what your crafting menu will look like, what recipes it will have, and how/when it is opened. Once you have your materials and recipes, register your MenuActivator with the list of recipes added to it. 
 
 See the [[MenuActivator]] section for how to register your Menu Activator.
+
+---
+
+## Integrate with an Existing Crafting Menu
+After a Menu Activator is Registered, it fires an event. Register a callback to this event to add recipes to the menu. 
+
+
+### Example:
+```lua
+local recipes = {
+   --add standard crafting framework recipe configs here
+}
+
+-- Replace [MENU_ACTIVATOR_ID] with the (case-sensitive) id of the menu activator
+event.register("[MENU_ACTIVATOR_ID]:Registered", function(e)
+    e.menuActivator:registerRecipes(recipes)
+end)
+```
+
+
+---
 
 ## Example of a Fully Configured Crafting System
 
