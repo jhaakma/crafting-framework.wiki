@@ -1,7 +1,9 @@
 The TileDropper allows you to combine items in your inventory by dragging one on top of the other. When an item is picked up in your cursor, any compatible tiles are highlighted. When you drop that item directly onto a compatible tile, the onDrop callback is executed. 
 
 ## TileDropper
+
 | function | description |
+| :--| :--- |
 | TileDroper.register([params](#tiledropperregister-params)) | Register a new TileDropper. |
 
 ### TileDropper.register() Params
