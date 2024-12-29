@@ -10,6 +10,7 @@ The TileDropper allows you to combine items in your inventory by dragging one on
 | Key | Type | Description |
 | :--| :--- | :---------- |
 | name | string | The name of the dropper |
+| highlightColor | The color of the border displayed on compatible tiles. Defaults to { 0, 1, 0 } (green). |
 | isValidTarget | function | A callback to determine if the tile can be dropped onto. This is checked once when the tile is created. |
 | canDrop | function | A callback to determine if the tile being held can be dropped. |
 | onDrop | function | A callback to run when the item is dropped. |
